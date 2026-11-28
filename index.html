@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filippo Sacchiero</title>
+<meta name="description" content="Filippo Sacchiero – AI projects, business intelligence and project management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --text:#16181d; --muted:#5b6070; --line:#e4e0d6;
+  --accent:#1f4fd1; --accent-soft:#e7edfc; --gold:#b8862b;
+  --shadow:0 1px 2px rgba(22,24,29,.05),0 10px 30px rgba(22,24,29,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115; --surface:#171a21; --text:#eceef3; --muted:#9aa1b2; --line:#272b35;
+    --accent:#7d9bff; --accent-soft:#1c2440; --gold:#d9aa52; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --surface:#171a21; --text:#eceef3; --muted:#9aa1b2; --line:#272b35;
+  --accent:#7d9bff; --accent-soft:#1c2440; --gold:#d9aa52; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-family:Fraunces,serif;font-weight:600;font-size:1.15rem;text-decoration:none}
+.links{display:flex;gap:24px}
+.links a{text-decoration:none;color:var(--muted);font-size:.95rem}
+.links a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--muted);font:600 .78rem Inter,sans-serif;padding:5px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center;padding:88px 0 72px}
+.eyebrow{color:var(--gold);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.05}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:10px;border:1px solid var(--line)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);display:block}
+.photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold);border-radius:18px;z-index:-1}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;color:var(--muted);font-size:.9rem}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.8rem,3.5vw,2.4rem)}
+.sec-head p{color:var(--muted);margin:0;max-width:30em}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card.feature{grid-column:span 2;background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;margin-bottom:16px}
+.card h3{font-size:1.3rem;margin-bottom:8px}
+.card p{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.card .go{margin-top:auto;font-weight:600;font-size:.9rem;color:var(--accent)}
+
+/* experience */
+.timeline{display:grid;gap:0}
+.item{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .kind{color:var(--gold);font-weight:600;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.item h3{font-size:1.25rem}
+.item .org{color:var(--muted);margin-top:2px}
+.item p{margin:10px 0 0;color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.skills span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.9rem}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{color:var(--muted);margin:0 0 14px}
+.motto{font-family:Fraunces,serif;font-size:1.6rem;color:var(--text);margin-top:8px}
+.contact{display:grid;gap:12px}
+.contact a{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;overflow-wrap:anywhere}
+.contact a:hover{border-color:var(--accent)}
+.contact small{color:var(--muted);flex-shrink:0}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;gap:40px;padding:48px 0}
+  .photo{max-width:320px}
+  .grid{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:start}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .grid{grid-template-columns:1fr}
+  .card.feature{grid-column:auto}
+  .item{grid-template-columns:1fr;gap:6px}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top">Filippo Sacchiero</a>
+    <div class="links">
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="it">IT</button><button data-lang="de">DE</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow" data-i18n="hero.eyebrow">AI · Business Intelligence · Project Management</div>
+      <h1 data-i18n="hero.title">I build AI tools that make business work easier.</h1>
+      <p class="lead" data-i18n="hero.lead">I'm Filippo, working in Business Intelligence and Project Management at Mercedes-Benz AG. I build agentic AI and computer-vision projects that turn digital transformation into things people can actually use.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects" data-i18n="hero.cta1">See my projects</a>
+        <a class="btn" href="#contact" data-i18n="hero.cta2">Get in touch</a>
+      </div>
+      <div class="meta"><span data-i18n="hero.loc">📍 Karlsruhe, Germany</span><span>🇮🇹 🇩🇪 🇬🇧</span></div>
+    </div>
+    <div class="photo"><img src="mypic.jpg" alt="Filippo Sacchiero" width="1133" height="1388"></div>
+  </div>
+
+  <section id="projects">
+    <div class="sec-head">
+      <h2 data-i18n="proj.title">Selected projects</h2>
+      <p data-i18n="proj.sub">Everything runs in the browser. Open one and try it.</p>
+    </div>
+    <div class="grid">
+      <a class="card feature" href="https://filippo1sacchiero.github.io/project_status_watch/" target="_blank" rel="noopener">
+        <span class="tag" data-i18n="tag.agent">AI agent</span>
+        <h3>Project Status Watch</h3>
+        <p data-i18n="p.psw">An AI agent that reviews the project plan every morning, flags what is late or at risk, and drafts the weekly status report for the project manager to approve.</p>
+        <span class="go" data-i18n="open">Open project →</span>
+      </a>
+      <a class="card" href="https://filippo1sacchiero.github.io/traffic/" target="_blank" rel="noopener">
+        <span class="tag" data-i18n="tag.cv">Computer vision</span>
+        <h3>CCTV Traffic Studio</h3>
+        <p data-i18n="p.traffic">YOLO object detection on traffic camera footage: counts and tracks vehicles live in the browser.</p>
+        <span class="go" data-i18n="open">Open project →</span>
+      </a>
+      <a class="card" href="https://filippo1sacchiero.github.io/media_pipe/" target="_blank" rel="noopener">
+        <span class="tag" data-i18n="tag.cv">Computer vision</span>
+        <h3>MediaPipe Studio</h3>
+        <p data-i18n="p.mp">Object detection, face mesh, gestures and a fitness coach on images, local videos and YouTube.</p>
+        <span class="go" data-i18n="open">Open project →</span>
+      </a>
+      <a class="card" href="https://filippo1sacchiero.github.io/style_transfer/" target="_blank" rel="noopener">
+        <span class="tag" data-i18n="tag.gen">Generative AI</span>
+        <h3>Neural Style Transfer</h3>
+        <p data-i18n="p.style">Repaint any photo in the style of a famous artwork with neural networks.</p>
+        <span class="go" data-i18n="open">Open project →</span>
+      </a>
+      <a class="card" href="https://filippo1sacchiero.github.io/great_wave_ride/" target="_blank" rel="noopener">
+        <span class="tag" data-i18n="tag.game">Game</span>
+        <h3>Great Wave Ride</h3>
+        <p data-i18n="p.wave">A browser game drawn like a Japanese woodblock print. Ride the wave with keyboard or touch.</p>
+        <span class="go" data-i18n="open">Open project →</span>
+      </a>
+      <a class="card" href="https://filippo1sacchiero.github.io/course_islands_v2.html" target="_blank" rel="noopener">
+        <span class="tag" data-i18n="tag.web">Interactive web</span>
+        <h3>AI Course Islands</h3>
+        <p data-i18n="p.islands">An interactive map of a whole AI course: each island is a topic you can explore.</p>
+        <span class="go" data-i18n="open">Open project →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><h2 data-i18n="exp.title">Experience &amp; education</h2></div>
+    <div class="timeline">
+      <div class="item">
+        <div class="kind" data-i18n="exp.work">Work</div>
+        <div>
+          <h3 data-i18n="exp.mb.role">Business Intelligence &amp; Project Management</h3>
+          <div class="org">Mercedes-Benz AG</div>
+          <p data-i18n="exp.mb.desc">Turning data into decisions and keeping projects on track.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="kind" data-i18n="exp.edu">Education</div>
+        <div>
+          <h3 data-i18n="exp.ms.role">Master's degree, Digital Business Management</h3>
+          <div class="org">Hochschule Pforzheim · Germany</div>
+          <p data-i18n="exp.ms.desc">Focus on agentic AI, digital business and digital transformation.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="kind" data-i18n="exp.edu">Education</div>
+        <div>
+          <h3 data-i18n="exp.bs.role">Bachelor's degree, Business Administration</h3>
+          <div class="org">University of Ferrara · Italy</div>
+        </div>
+      </div>
+    </div>
+    <div class="skills">
+      <span>Agentic AI</span><span>Business Intelligence</span><span>Project Management</span>
+      <span>Digital Transformation</span><span>Computer Vision</span><span>Python</span><span>JavaScript</span>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <div>
+        <h2 data-i18n="about.title">About me</h2>
+        <p class="motto">Ad Astra, sempre.</p>
+      </div>
+      <div>
+        <p data-i18n="about.p1">Italian, living in Germany. I studied business in Ferrara and Pforzheim, and I like the point where business meets technology: finding the boring, repetitive part of a job and letting AI take care of it.</p>
+        <p data-i18n="about.p2">Outside work I'm a big Juventus and Marvel fan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="about">
+      <div>
+        <h2 data-i18n="contact.title">Let's talk</h2>
+        <p style="color:var(--muted);margin-top:14px" data-i18n="contact.sub">Questions about a project, or an idea to work on together? Write to me.</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:filsacchiero@gmail.com">filsacchiero@gmail.com <small>Email</small></a>
+        <a href="https://www.linkedin.com/in/filippo-sacchiero-145033302" target="_blank" rel="noopener">LinkedIn <small>↗</small></a>
+        <a href="https://github.com/Filippo1Sacchiero" target="_blank" rel="noopener">GitHub <small>↗</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Filippo Sacchiero</div></footer>
+
+<script>
+const T = {
+  it: {
+    "nav.projects":"Progetti","nav.experience":"Esperienza","nav.about":"Chi sono","nav.contact":"Contatti",
+    "hero.eyebrow":"AI · Business Intelligence · Project Management",
+    "hero.title":"Creo strumenti di AI che semplificano il lavoro.",
+    "hero.lead":"Sono Filippo e mi occupo di Business Intelligence e Project Management in Mercedes-Benz AG. Realizzo progetti di AI agentica e computer vision che trasformano la digital transformation in strumenti che le persone usano davvero.",
+    "hero.cta1":"Guarda i progetti","hero.cta2":"Contattami","hero.loc":"📍 Karlsruhe, Germania",
+    "proj.title":"Progetti selezionati","proj.sub":"Funzionano tutti nel browser. Aprine uno e provalo.",
+    "tag.agent":"Agente AI","tag.cv":"Computer vision","tag.gen":"AI generativa","tag.game":"Gioco","tag.web":"Web interattivo",
+    "open":"Apri il progetto →",
+    "p.psw":"Un agente AI che ogni mattina controlla il piano di progetto, segnala ritardi e rischi e prepara il report di stato settimanale da far approvare al project manager.",
+    "p.traffic":"Object detection YOLO su video di telecamere stradali: conta e traccia i veicoli in tempo reale nel browser.",
+    "p.mp":"Rilevamento oggetti, face mesh, gesti e un fitness coach su immagini, video locali e YouTube.",
+    "p.style":"Ridipingi qualsiasi foto nello stile di un'opera d'arte famosa grazie alle reti neurali.",
+    "p.wave":"Un gioco nel browser disegnato come una stampa giapponese su legno. Cavalca l'onda con tastiera o touch.",
+    "p.islands":"Una mappa interattiva di un intero corso di AI: ogni isola è un argomento da esplorare.",
+    "exp.title":"Esperienza e formazione","exp.work":"Lavoro","exp.edu":"Formazione",
+    "exp.mb.role":"Business Intelligence e Project Management","exp.mb.desc":"Trasformo i dati in decisioni e tengo i progetti in carreggiata.",
+    "exp.ms.role":"Laurea magistrale, Digital Business Management","exp.ms.desc":"Focus su AI agentica, digital business e digital transformation.",
+    "exp.bs.role":"Laurea triennale, Economia aziendale",
+    "about.title":"Chi sono",
+    "about.p1":"Italiano, vivo in Germania. Ho studiato economia a Ferrara e a Pforzheim e mi piace il punto in cui il business incontra la tecnologia: trovare la parte noiosa e ripetitiva di un lavoro e lasciarla fare all'AI.",
+    "about.p2":"Fuori dal lavoro sono un grande tifoso della Juventus e fan della Marvel.",
+    "contact.title":"Parliamone","contact.sub":"Domande su un progetto o un'idea da sviluppare insieme? Scrivimi."
+  },
+  de: {
+    "nav.projects":"Projekte","nav.experience":"Erfahrung","nav.about":"Über mich","nav.contact":"Kontakt",
+    "hero.eyebrow":"KI · Business Intelligence · Projektmanagement",
+    "hero.title":"Ich baue KI-Tools, die die Arbeit leichter machen.",
+    "hero.lead":"Ich bin Filippo und arbeite im Bereich Business Intelligence und Projektmanagement bei der Mercedes-Benz AG. Ich entwickle Projekte mit agentischer KI und Computer Vision, die digitale Transformation in Werkzeuge verwandeln, die Menschen wirklich nutzen.",
+    "hero.cta1":"Projekte ansehen","hero.cta2":"Kontakt aufnehmen","hero.loc":"📍 Karlsruhe, Deutschland",
+    "proj.title":"Ausgewählte Projekte","proj.sub":"Alles läuft im Browser. Einfach öffnen und ausprobieren.",
+    "tag.agent":"KI-Agent","tag.cv":"Computer Vision","tag.gen":"Generative KI","tag.game":"Spiel","tag.web":"Interaktives Web",
+    "open":"Projekt öffnen →",
+    "p.psw":"Ein KI-Agent, der jeden Morgen den Projektplan prüft, Verzögerungen und Risiken markiert und den wöchentlichen Statusbericht zur Freigabe durch die Projektleitung entwirft.",
+    "p.traffic":"YOLO-Objekterkennung auf Verkehrskamera-Videos: zählt und verfolgt Fahrzeuge live im Browser.",
+    "p.mp":"Objekterkennung, Face Mesh, Gesten und ein Fitness-Coach für Bilder, lokale Videos und YouTube.",
+    "p.style":"Jedes Foto im Stil eines berühmten Kunstwerks neu malen – mit neuronalen Netzen.",
+    "p.wave":"Ein Browserspiel im Stil eines japanischen Holzschnitts. Reite die Welle per Tastatur oder Touch.",
+    "p.islands":"Eine interaktive Karte eines ganzen KI-Kurses: Jede Insel ist ein Thema zum Entdecken.",
+    "exp.title":"Erfahrung &amp; Ausbildung","exp.work":"Beruf","exp.edu":"Ausbildung",
+    "exp.mb.role":"Business Intelligence &amp; Projektmanagement","exp.mb.desc":"Aus Daten Entscheidungen machen und Projekte auf Kurs halten.",
+    "exp.ms.role":"Master, Digital Business Management","exp.ms.desc":"Schwerpunkt auf agentischer KI, Digital Business und digitaler Transformation.",
+    "exp.bs.role":"Bachelor, Betriebswirtschaftslehre",
+    "about.title":"Über mich",
+    "about.p1":"Italiener, lebe in Deutschland. Ich habe Wirtschaft in Ferrara und Pforzheim studiert und mag den Punkt, an dem Business auf Technologie trifft: den langweiligen, repetitiven Teil einer Arbeit finden und ihn der KI überlassen.",
+    "about.p2":"Privat bin ich großer Juventus- und Marvel-Fan.",
+    "contact.title":"Lass uns reden","contact.sub":"Fragen zu einem Projekt oder eine Idee für eine Zusammenarbeit? Schreib mir."
+  }
+};
+const nodes = [...document.querySelectorAll("[data-i18n]")];
+nodes.forEach(n => n.dataset.en = n.innerHTML);
+function setLang(l){
+  nodes.forEach(n => n.innerHTML = (T[l] && T[l][n.dataset.i18n]) || n.dataset.en);
+  document.documentElement.lang = l;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try { localStorage.setItem("lang", l); } catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+let saved = null; try { saved = localStorage.getItem("lang"); } catch(e){}
+const nav = (navigator.language || "en").slice(0,2);
+setLang(saved || (["it","de"].includes(nav) ? nav : "en"));
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
