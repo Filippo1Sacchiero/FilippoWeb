@@ -43,16 +43,15 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;heigh
 .lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center;padding:88px 0 72px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;padding:88px 0 72px}
 .eyebrow{color:var(--gold);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
 .hero h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.05}
 .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:22px 0 30px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:10px;border:1px solid var(--line)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.photo{position:relative}
-.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);display:block}
-.photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold);border-radius:18px;z-index:-1}
+.photo{width:260px;padding:8px;border:1px solid var(--gold);border-radius:50%}
+.photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%;border-radius:50%;display:block;box-shadow:var(--shadow)}
 .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;color:var(--muted);font-size:.9rem}
 
 /* sections */
@@ -95,7 +94,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
 @media (max-width:860px){
   .links{display:none}
   .hero{grid-template-columns:1fr;gap:40px;padding:48px 0}
-  .photo{max-width:320px}
+  .photo{width:180px;order:-1}
   .grid{grid-template-columns:1fr 1fr}
   .about{grid-template-columns:1fr}
   .sec-head{flex-direction:column;align-items:start}
