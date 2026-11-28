@@ -69,6 +69,11 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .card h3{font-size:1.3rem;margin-bottom:8px}
 .card p{color:var(--muted);margin:0 0 18px;font-size:.95rem}
 .card .go{margin-top:auto;font-weight:600;font-size:.9rem;color:var(--accent)}
+.card .go.muted{color:var(--muted);font-weight:500;font-size:.85rem}
+.card:not(a):hover{transform:none;border-color:var(--line)}
+.steps{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 18px}
+.steps li{counter-increment:s;font-size:.82rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;font-weight:600}
 
 /* experience */
 .timeline{display:grid;gap:0}
@@ -157,12 +162,15 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
         <p data-i18n="p.traffic">YOLO object detection on traffic camera footage: counts and tracks vehicles live in the browser.</p>
         <span class="go" data-i18n="open">Open project →</span>
       </a>
-      <a class="card feature" href="https://filippo1sacchiero.github.io/screenshots/unit4_7.html" target="_blank" rel="noopener">
-        <span class="tag" data-i18n="tag.multi">Multi-agent team</span>
+      <div class="card feature">
+        <span class="tag" data-i18n="tag.multi">Semi-autonomous agent</span>
         <h3>Application Agent</h3>
-        <p data-i18n="p.apply">A virtual team of AI agents that scouts job offers in my emails and on Google, picks the ones that fit, and prepares a complete application, with tailored CV and cover letter, ready to send. It runs on a schedule and logs every application in a tracker.</p>
-        <span class="go" data-i18n="seehow">See how it works →</span>
-      </a>
+        <p data-i18n="p.apply">Three times a week it reads job alerts in Gmail and searches the web, skips offers it has already seen, filters the rest against fixed criteria and prepares up to four applications: a one-page CV and cover letter, tailored and in the language of the ad. It never sends anything by itself and never invents facts. I review, approve and send.</p>
+        <ol class="steps">
+          <li data-i18n="s1">Search</li><li data-i18n="s2">Filter &amp; dedupe</li><li data-i18n="s3">Write CV &amp; letter</li><li data-i18n="s4">PDF to Drive, log in Sheets</li><li data-i18n="s5">My review</li>
+        </ol>
+        <span class="go muted">Claude · Python · Gmail · Google Drive &amp; Sheets</span>
+      </div>
       <a class="card" href="https://filippo1sacchiero.github.io/media_pipe/" target="_blank" rel="noopener">
         <span class="tag" data-i18n="tag.cv">Computer vision</span>
         <h3>MediaPipe Studio</h3>
@@ -263,8 +271,9 @@ const T = {
     "hero.cta1":"Guarda i progetti","hero.cta2":"Contattami","hero.loc":"📍 Karlsruhe, Germania",
     "proj.title":"Progetti selezionati","proj.sub":"Funzionano tutti nel browser. Aprine uno e provalo.",
     "tag.agent":"Agente AI","tag.cv":"Computer vision","tag.gen":"AI generativa","tag.game":"Gioco","tag.web":"Web interattivo",
-    "open":"Apri il progetto →","seehow":"Guarda come funziona →","tag.multi":"Team multi-agente",
-    "p.apply":"Un team virtuale di agenti AI che cerca offerte di lavoro nelle mie email e su Google, sceglie quelle adatte e prepara una candidatura completa, con CV e lettera di presentazione su misura, pronta da inviare. Gira in automatico a orari programmati e registra ogni candidatura in un tracker.",
+    "open":"Apri il progetto →","tag.multi":"Agente semi-autonomo",
+    "p.apply":"Tre volte a settimana legge gli avvisi di lavoro in Gmail e cerca sul web, salta gli annunci già visti, filtra gli altri con criteri fissi e prepara fino a quattro candidature: CV e cover letter di una pagina, su misura e nella lingua dell'annuncio. Non invia mai nulla da solo e non inventa nulla. Rivedo, approvo e invio io.",
+    "s1":"Ricerca","s2":"Filtro e doppioni","s3":"CV e lettera","s4":"PDF su Drive, registro su Sheets","s5":"Mia revisione",
     "p.psw":"Un agente AI che ogni mattina controlla il piano di progetto, segnala ritardi e rischi e prepara il report di stato settimanale da far approvare al project manager.",
     "p.traffic":"Object detection YOLO su video di telecamere stradali: conta e traccia i veicoli in tempo reale nel browser.",
     "p.mp":"Rilevamento oggetti, face mesh, gesti e un fitness coach su immagini, video locali e YouTube.",
@@ -288,8 +297,9 @@ const T = {
     "hero.cta1":"Projekte ansehen","hero.cta2":"Kontakt aufnehmen","hero.loc":"📍 Karlsruhe, Deutschland",
     "proj.title":"Ausgewählte Projekte","proj.sub":"Alles läuft im Browser. Einfach öffnen und ausprobieren.",
     "tag.agent":"KI-Agent","tag.cv":"Computer Vision","tag.gen":"Generative KI","tag.game":"Spiel","tag.web":"Interaktives Web",
-    "open":"Projekt öffnen →","seehow":"So funktioniert es →","tag.multi":"Multi-Agenten-Team",
-    "p.apply":"Ein virtuelles Team aus KI-Agenten, das in meinen E-Mails und bei Google nach Stellenangeboten sucht, die passenden auswählt und eine vollständige Bewerbung mit maßgeschneidertem Lebenslauf und Anschreiben versandfertig vorbereitet. Es läuft nach Zeitplan und erfasst jede Bewerbung in einem Tracker.",
+    "open":"Projekt öffnen →","tag.multi":"Halbautonomer Agent",
+    "p.apply":"Dreimal pro Woche liest er Jobalerts in Gmail und sucht im Web, überspringt bereits gesehene Anzeigen, filtert den Rest nach festen Kriterien und bereitet bis zu vier Bewerbungen vor: einseitiger Lebenslauf und Anschreiben, maßgeschneidert und in der Sprache der Anzeige. Er verschickt nie selbst etwas und erfindet nichts. Ich prüfe, gebe frei und sende.",
+    "s1":"Suche","s2":"Filtern &amp; Duplikate","s3":"Lebenslauf &amp; Anschreiben","s4":"PDF in Drive, Log in Sheets","s5":"Meine Prüfung",
     "p.psw":"Ein KI-Agent, der jeden Morgen den Projektplan prüft, Verzögerungen und Risiken markiert und den wöchentlichen Statusbericht zur Freigabe durch die Projektleitung entwirft.",
     "p.traffic":"YOLO-Objekterkennung auf Verkehrskamera-Videos: zählt und verfolgt Fahrzeuge live im Browser.",
     "p.mp":"Objekterkennung, Face Mesh, Gesten und ein Fitness-Coach für Bilder, lokale Videos und YouTube.",
