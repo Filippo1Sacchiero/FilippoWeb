@@ -70,6 +70,11 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .card .go{margin-top:auto;font-weight:600;font-size:.9rem;color:var(--accent)}
 .card .go.muted{color:var(--muted);font-weight:500;font-size:.85rem}
 .card:not(a):hover{transform:none;border-color:var(--line)}
+.card.has-case:hover{border-color:var(--accent)}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px}
+.acts .go{margin-top:0;text-decoration:none}
+.acts .go:hover{text-decoration:underline}
+.acts .go.sub{color:var(--muted);font-weight:500}
 .steps{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 18px}
 .steps li{counter-increment:s;font-size:.82rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px}
 .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;font-weight:600}
@@ -151,18 +156,18 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
       <p data-i18n="proj.sub">Everything runs in the browser. Open one and try it.</p>
     </div>
     <div class="grid">
-      <a class="card feature" href="https://filippo1sacchiero.github.io/project_status_watch/" target="_blank" rel="noopener">
+      <div class="card feature has-case">
         <span class="tag" data-i18n="tag.agent">AI agent</span>
         <h3>Project Status Watch</h3>
         <p data-i18n="p.psw">An AI agent that reviews the project plan every morning, flags what is late or at risk, and drafts the weekly status report for the project manager to approve.</p>
-        <span class="go" data-i18n="open">Open project →</span>
-      </a>
-      <a class="card" href="https://filippo1sacchiero.github.io/traffic/" target="_blank" rel="noopener">
+        <div class="acts"><a class="go" href="cases/project-status-watch.html" data-i18n="case">Read the case study →</a><a class="go sub" href="project_status_watch/" target="_blank" rel="noopener" data-i18n="open">Open project →</a></div>
+      </div>
+      <div class="card has-case">
         <span class="tag" data-i18n="tag.cv">Computer vision</span>
         <h3>CCTV Traffic Studio</h3>
         <p data-i18n="p.traffic">YOLO object detection on traffic camera footage: counts and tracks vehicles live in the browser.</p>
-        <span class="go" data-i18n="open">Open project →</span>
-      </a>
+        <div class="acts"><a class="go" href="cases/cctv-traffic-studio.html" data-i18n="case">Read the case study →</a><a class="go sub" href="traffic/" target="_blank" rel="noopener" data-i18n="open">Open project →</a></div>
+      </div>
       <div class="card feature">
         <span class="tag" data-i18n="tag.multi">Semi-autonomous agent</span>
         <h3>Application Agent</h3>
@@ -172,37 +177,37 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
         </ol>
         <span class="go muted">Claude · Python · Gmail · Google Drive &amp; Sheets</span>
       </div>
-      <a class="card" href="https://filippo1sacchiero.github.io/media_pipe/" target="_blank" rel="noopener">
+      <a class="card" href="media_pipe/" target="_blank" rel="noopener">
         <span class="tag" data-i18n="tag.cv">Computer vision</span>
         <h3>MediaPipe Studio</h3>
         <p data-i18n="p.mp">Object detection, face mesh, gestures and a fitness coach on images, local videos and YouTube.</p>
         <span class="go" data-i18n="open">Open project →</span>
       </a>
-      <a class="card feature" href="https://github.com/Filippo1Sacchiero/nordfrisch-supplier-check-agent" target="_blank" rel="noopener">
+      <div class="card feature has-case">
         <span class="tag" data-i18n="tag.agent">AI agent</span>
         <h3>Supplier Check Agent</h3>
         <p data-i18n="p.nord">An agent that checks supplier onboarding dossiers for a (fictitious) food wholesaler against the right policy version, cites the source of every finding and drafts the approval note. It never decides. Tested on 5 cases: 6 of 7 planted errors found, 0 of 7 prompt injections followed, about $0.50 per dossier.</p>
-        <span class="go" data-i18n="gh">View on GitHub →</span>
-      </a>
+        <div class="acts"><a class="go" href="cases/supplier-check-agent.html" data-i18n="case">Read the case study →</a><a class="go sub" href="https://github.com/Filippo1Sacchiero/nordfrisch-supplier-check-agent" target="_blank" rel="noopener" data-i18n="gh">View on GitHub →</a></div>
+      </div>
       <a class="card" href="https://github.com/Filippo1Sacchiero/deutsch-am-abend" target="_blank" rel="noopener">
         <span class="tag" data-i18n="tag.learn">Learning</span>
         <h3>Deutsch am Abend</h3>
         <p data-i18n="p.deutsch">A 10-minute German lesson that Claude prepares every evening, for any level and any native language. Every Sunday it reviews the week and adapts the difficulty, with progress charts in Google Sheets. Anyone can install it in their own Claude account.</p>
         <span class="go" data-i18n="gh">View on GitHub →</span>
       </a>
-      <a class="card" href="https://filippo1sacchiero.github.io/style_transfer/" target="_blank" rel="noopener">
+      <a class="card" href="style_transfer/" target="_blank" rel="noopener">
         <span class="tag" data-i18n="tag.gen">Generative AI</span>
         <h3>Neural Style Transfer</h3>
         <p data-i18n="p.style">Repaint any photo in the style of a famous artwork with neural networks.</p>
         <span class="go" data-i18n="open">Open project →</span>
       </a>
-      <a class="card" href="https://filippo1sacchiero.github.io/great_wave_ride/" target="_blank" rel="noopener">
+      <a class="card" href="great_wave_ride/" target="_blank" rel="noopener">
         <span class="tag" data-i18n="tag.game">Game</span>
         <h3>Great Wave Ride</h3>
         <p data-i18n="p.wave">A browser game drawn like a Japanese woodblock print. Ride the wave with keyboard or touch.</p>
         <span class="go" data-i18n="open">Open project →</span>
       </a>
-      <a class="card" href="https://filippo1sacchiero.github.io/course_islands_v2.html" target="_blank" rel="noopener">
+      <a class="card" href="course_islands_v2.html" target="_blank" rel="noopener">
         <span class="tag" data-i18n="tag.web">Interactive web</span>
         <h3>AI Course Islands</h3>
         <p data-i18n="p.islands">An interactive map of a whole AI course: each island is a topic you can explore.</p>
@@ -311,7 +316,7 @@ const T = {
     "hero.cta1":"Guarda i progetti","hero.cta2":"Contattami",
     "proj.title":"Progetti selezionati","proj.sub":"Funzionano tutti nel browser. Aprine uno e provalo.",
     "tag.agent":"Agente AI","tag.cv":"Computer vision","tag.gen":"AI generativa","tag.game":"Gioco","tag.web":"Web interattivo",
-    "open":"Apri il progetto →","tag.multi":"Agente semi-autonomo",
+    "open":"Apri il progetto →","case":"Leggi il case study →","tag.multi":"Agente semi-autonomo",
     "p.apply":"Tre volte a settimana legge gli avvisi di lavoro in Gmail e cerca sul web, salta gli annunci già visti, filtra gli altri con criteri fissi e prepara fino a quattro candidature: CV e cover letter di una pagina, su misura e nella lingua dell'annuncio. Non invia mai nulla da solo e non inventa nulla. Rivedo, approvo e invio io.",
     "gh":"Vedi su GitHub →","tag.learn":"Apprendimento",
     "p.nord":"Un agente che controlla i dossier di onboarding dei fornitori di un grossista alimentare (fittizio) rispetto alla versione giusta della policy, cita la fonte di ogni rilievo e prepara la nota di approvazione. Non decide mai. Testato su 5 casi: trovati 6 errori su 7, seguite 0 prompt injection su 7, circa 0,50 $ per dossier.",
@@ -346,7 +351,7 @@ const T = {
     "hero.cta1":"Projekte ansehen","hero.cta2":"Kontakt aufnehmen",
     "proj.title":"Ausgewählte Projekte","proj.sub":"Alles läuft im Browser. Einfach öffnen und ausprobieren.",
     "tag.agent":"KI-Agent","tag.cv":"Computer Vision","tag.gen":"Generative KI","tag.game":"Spiel","tag.web":"Interaktives Web",
-    "open":"Projekt öffnen →","tag.multi":"Halbautonomer Agent",
+    "open":"Projekt öffnen →","case":"Case Study lesen →","tag.multi":"Halbautonomer Agent",
     "p.apply":"Dreimal pro Woche liest er Jobalerts in Gmail und sucht im Web, überspringt bereits gesehene Anzeigen, filtert den Rest nach festen Kriterien und bereitet bis zu vier Bewerbungen vor: einseitiger Lebenslauf und Anschreiben, maßgeschneidert und in der Sprache der Anzeige. Er verschickt nie selbst etwas und erfindet nichts. Ich prüfe, gebe frei und sende.",
     "gh":"Auf GitHub ansehen →","tag.learn":"Lernen",
     "p.nord":"Ein Agent, der Lieferanten-Onboarding-Dossiers eines (fiktiven) Lebensmittelgroßhändlers gegen die richtige Richtlinienversion prüft, für jeden Befund die Quelle nennt und die Freigabenotiz entwirft. Er entscheidet nie. Getestet an 5 Fällen: 6 von 7 eingebauten Fehlern gefunden, 0 von 7 Prompt-Injections befolgt, ca. 0,50 $ pro Dossier.",

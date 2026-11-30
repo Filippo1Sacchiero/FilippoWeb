@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCTV Traffic Studio · Filippo Sacchiero</title>
+<meta name="description" content="Case study: YOLO object detection on live traffic cameras, counting and tracking vehicles in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="back" href="../#projects" data-i18n="ui.back">← All projects</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="it">IT</button><button data-lang="de">DE</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <span class="tag" data-i18n="tag">Case study · Computer vision</span>
+    <h1>CCTV Traffic Studio</h1>
+    <p class="lead" data-i18n="lead">Object detection on live traffic cameras: it counts vehicles crossing a line, tracks their direction, estimates their speed and shows where traffic is dense, all inside the browser.</p>
+    <dl class="facts">
+      <div><dt data-i18n="f.src">Sources</dt><dd data-i18n="f.src.v">Live city cameras, video files, webcam</dd></div>
+      <div><dt data-i18n="f.role">My role</dt><dd data-i18n="f.role.v">Tracking and counting logic, interface</dd></div>
+      <div><dt data-i18n="f.stack">Stack</dt><dd>YOLO26n · ONNX Runtime Web · JavaScript</dd></div>
+      <div><dt data-i18n="f.srv">Server</dt><dd data-i18n="f.srv.v">None, runs fully in the browser</dd></div>
+    </dl>
+  </div>
+
+  <section>
+    <h2 data-i18n="h.problem">The challenge</h2>
+    <p data-i18n="p.problem">Public traffic cameras are a free source of traffic data, but they are hard to use. The live cameras used here send about one frame per second. At that rate a car moves a long way between two frames, so the usual tracking method, matching boxes that overlap from one frame to the next, loses vehicles and counts them twice.</p>
+  </section>
+
+  <section>
+    <h2 data-i18n="h.how">How it works</h2>
+    <ol class="flow">
+      <li><div><b data-i18n="s1">Detect</b><span data-i18n="s1d">YOLO26n finds cars, motorcycles, buses, trucks and bicycles in each frame, directly in the browser.</span></div></li>
+      <li><div><b data-i18n="s2">Track</b><span data-i18n="s2d">Instead of relying on overlapping boxes, the tracker predicts where each vehicle should be next, so it keeps the same ID even at about 1 frame per second.</span></div></li>
+      <li><div><b data-i18n="s3">Count</b><span data-i18n="s3d">A counting line splits traffic into inflow and outflow. Every crossing goes into a log with time, class, direction and speed.</span></div></li>
+      <li><div><b data-i18n="s4">Measure</b><span data-i18n="s4d">Speed is estimated from a perspective scale (meters per pixel), with a warning above a speed limit you set.</span></div></li>
+      <li><div><b data-i18n="s5">Show &amp; export</b><span data-i18n="s5d">A heatmap shows where traffic is dense. Counts can be exported as CSV, and snapshots saved.</span></div></li>
+    </ol>
+    <p class="note" data-i18n="key"><b>Key decision:</b> the tracking and counting logic is plain code with no link to the page, so it can be tested on its own, separate from the interface.</p>
+  </section>
+
+  <section>
+    <h2 data-i18n="h.result">Result</h2>
+    <div class="stats">
+      <div class="stat"><b>~1 fps</b><span data-i18n="r1">camera feeds handled by predictive tracking</span></div>
+      <div class="stat"><b>5</b><span data-i18n="r2">vehicle classes detected</span></div>
+      <div class="stat"><b>2</b><span data-i18n="r3">directions counted, with a crossing log</span></div>
+      <div class="stat"><b>0</b><span data-i18n="r4">servers: video never leaves the browser</span></div>
+    </div>
+    <p class="muted" data-i18n="p.limit">Limit: speeds are estimates. The perspective scale is one value for the whole image, so vehicles far from the camera are less accurate.</p>
+  </section>
+
+  <section>
+    <div class="cta">
+      <a class="btn primary" href="../traffic/" target="_blank" rel="noopener" data-i18n="cta">Open the live demo →</a>
+      <a class="btn" href="../#projects" data-i18n="ui.back">← All projects</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Filippo Sacchiero</span><a href="../" data-i18n="ui.home">Back to the website</a></div></footer>
+
+<script>
+window.T = {
+  it:{
+    "tag":"Case study · Computer vision",
+    "lead":"Object detection su telecamere stradali in diretta: conta i veicoli che attraversano una linea, ne segue la direzione, ne stima la velocità e mostra dove il traffico è denso, tutto dentro il browser.",
+    "f.src":"Fonti","f.src.v":"Telecamere cittadine in diretta, file video, webcam",
+    "f.role":"Il mio ruolo","f.role.v":"Logica di tracking e conteggio, interfaccia",
+    "f.srv":"Server","f.srv.v":"Nessuno, gira tutto nel browser",
+    "h.problem":"La sfida",
+    "p.problem":"Le telecamere stradali pubbliche sono una fonte gratuita di dati sul traffico, ma sono difficili da usare. Quelle in diretta usate qui inviano circa un fotogramma al secondo. A questa frequenza un'auto si sposta molto tra due fotogrammi, quindi il metodo di tracking classico, che abbina i riquadri sovrapposti da un fotogramma all'altro, perde i veicoli e li conta due volte.",
+    "h.how":"Come funziona",
+    "s1":"Rileva","s1d":"YOLO26n trova auto, moto, autobus, camion e biciclette in ogni fotogramma, direttamente nel browser.",
+    "s2":"Traccia","s2d":"Invece di basarsi sui riquadri sovrapposti, il tracker prevede dove dovrebbe trovarsi ogni veicolo, così mantiene lo stesso ID anche a circa 1 fotogramma al secondo.",
+    "s3":"Conta","s3d":"Una linea di conteggio divide il traffico in entrata e in uscita. Ogni attraversamento finisce in un registro con ora, classe, direzione e velocità.",
+    "s4":"Misura","s4d":"La velocità è stimata da una scala prospettica (metri per pixel), con un avviso sopra un limite di velocità impostabile.",
+    "s5":"Mostra ed esporta","s5d":"Una heatmap mostra dove il traffico è denso. I conteggi si esportano in CSV e si possono salvare snapshot.",
+    "key":"<b>Scelta chiave:</b> la logica di tracking e conteggio è codice puro, senza legami con la pagina, quindi si può testare da sola, separata dall'interfaccia.",
+    "h.result":"Risultato",
+    "r1":"flussi video gestiti con tracking predittivo","r2":"classi di veicoli rilevate","r3":"direzioni contate, con registro degli attraversamenti","r4":"server: il video non lascia mai il browser",
+    "p.limit":"Limite: le velocità sono stime. La scala prospettica è un unico valore per tutta l'immagine, quindi i veicoli lontani dalla telecamera sono meno precisi.",
+    "cta":"Apri la demo →"
+  },
+  de:{
+    "tag":"Case Study · Computer Vision",
+    "lead":"Objekterkennung auf Live-Verkehrskameras: zählt Fahrzeuge, die eine Linie überqueren, verfolgt ihre Richtung, schätzt ihre Geschwindigkeit und zeigt, wo der Verkehr dicht ist, alles im Browser.",
+    "f.src":"Quellen","f.src.v":"Live-Stadtkameras, Videodateien, Webcam",
+    "f.role":"Meine Rolle","f.role.v":"Tracking- und Zähllogik, Oberfläche",
+    "f.srv":"Server","f.srv.v":"Keiner, läuft komplett im Browser",
+    "h.problem":"Die Herausforderung",
+    "p.problem":"Öffentliche Verkehrskameras sind eine kostenlose Quelle für Verkehrsdaten, aber schwer zu nutzen. Die hier verwendeten Live-Kameras senden etwa ein Bild pro Sekunde. Bei dieser Rate bewegt sich ein Auto zwischen zwei Bildern weit, sodass das übliche Tracking, das überlappende Boxen von Bild zu Bild zuordnet, Fahrzeuge verliert und doppelt zählt.",
+    "h.how":"So funktioniert es",
+    "s1":"Erkennen","s1d":"YOLO26n findet Autos, Motorräder, Busse, Lkw und Fahrräder in jedem Bild, direkt im Browser.",
+    "s2":"Verfolgen","s2d":"Statt auf überlappende Boxen zu setzen, sagt der Tracker voraus, wo jedes Fahrzeug als Nächstes sein sollte, und behält so dieselbe ID auch bei etwa 1 Bild pro Sekunde.",
+    "s3":"Zählen","s3d":"Eine Zähllinie teilt den Verkehr in Zufluss und Abfluss. Jede Überquerung landet in einem Protokoll mit Zeit, Klasse, Richtung und Geschwindigkeit.",
+    "s4":"Messen","s4d":"Die Geschwindigkeit wird über einen Perspektivmaßstab (Meter pro Pixel) geschätzt, mit Warnung über einem einstellbaren Tempolimit.",
+    "s5":"Anzeigen &amp; exportieren","s5d":"Eine Heatmap zeigt, wo der Verkehr dicht ist. Zählungen lassen sich als CSV exportieren, Snapshots speichern.",
+    "key":"<b>Wichtigste Entscheidung:</b> Die Tracking- und Zähllogik ist reiner Code ohne Bezug zur Seite und lässt sich daher getrennt von der Oberfläche testen.",
+    "h.result":"Ergebnis",
+    "r1":"Kamerafeeds mit vorausschauendem Tracking","r2":"erkannte Fahrzeugklassen","r3":"gezählte Richtungen, mit Überquerungsprotokoll","r4":"Server: das Video verlässt nie den Browser",
+    "p.limit":"Grenze: Geschwindigkeiten sind Schätzungen. Der Perspektivmaßstab ist ein Wert für das ganze Bild, daher sind Fahrzeuge weit von der Kamera ungenauer.",
+    "cta":"Live-Demo öffnen →"
+  }
+};
+</script>
+<script src="case.js"></script>
+</body>
+</html>

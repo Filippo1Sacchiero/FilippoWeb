@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Status Watch · Filippo Sacchiero</title>
+<meta name="description" content="Case study: an AI agent that reviews the project plan every morning and drafts the weekly status report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="back" href="../#projects" data-i18n="ui.back">← All projects</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="it">IT</button><button data-lang="de">DE</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <span class="tag" data-i18n="tag">Case study · AI agent</span>
+    <h1>Project Status Watch</h1>
+    <p class="lead" data-i18n="lead">An AI agent that reviews the project plan every morning, flags what is late or at risk, and drafts the weekly status report. The project manager only checks it and sends it.</p>
+    <dl class="facts">
+      <div><dt data-i18n="f.ctx">Context</dt><dd data-i18n="f.ctx.v">Final project, MMI5194 AI Applications, Hochschule Pforzheim</dd></div>
+      <div><dt data-i18n="f.role">My role</dt><dd data-i18n="f.role.v">Concept, rules, code and dashboard</dd></div>
+      <div><dt data-i18n="f.stack">Stack</dt><dd>Python · Excel · Claude agent skill · HTML/JS</dd></div>
+      <div><dt data-i18n="f.data">Data</dt><dd data-i18n="f.data.v">Made-up demo project “ATLAS”</dd></div>
+    </dl>
+  </div>
+
+  <section>
+    <h2 data-i18n="h.problem">The problem</h2>
+    <p data-i18n="p.problem">In most companies the weekly project status report is still put together by hand, from several spreadsheets, every Friday.</p>
+    <ul class="pts">
+      <li data-i18n="pr1"><b>The report eats the Friday.</b> Collecting progress from every workstream, checking dates and budgets and writing the summary takes hours every week.</li>
+      <li data-i18n="pr2"><b>Problems are seen too late.</b> A task that slowly falls behind looks fine until its due date has passed, and by then the milestone that depends on it is in danger.</li>
+      <li data-i18n="pr3"><b>Everybody reads a different status.</b> “Green” means something different to every workstream lead when there are no fixed rules.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-i18n="h.how">How it works</h2>
+    <ol class="flow">
+      <li><div><b data-i18n="s1">Project tracker</b><span data-i18n="s1d">Tasks, owners, dates, budget, weekly progress and risk register in one Excel file.</span></div></li>
+      <li><div><b data-i18n="s2">Scheduled agent</b><span data-i18n="s2d">Wakes up every weekday morning and runs the review on the latest data.</span></div></li>
+      <li><div><b data-i18n="s3">Status engine</b><span data-i18n="s3d">Python code applies the status rules, earned value (SPI, CPI) and data checks.</span></div></li>
+      <li><div><b data-i18n="s4">Shared dashboard</b><span data-i18n="s4d">One view for everybody: traffic lights, timeline, trend, risks and what changed since last week.</span></div></li>
+      <li><div><b data-i18n="s5">Friday drafts</b><span data-i18n="s5d">The weekly report for the steering committee and a reminder email for each task owner.</span></div></li>
+      <li><div><b data-i18n="s6">Human approval</b><span data-i18n="s6d">The project manager checks the drafts. Nothing is sent without a person.</span></div></li>
+    </ol>
+    <p class="note" data-i18n="key"><b>Key decision:</b> the agent orchestrates the work and writes the texts, but every number is calculated in tested code. Language models are good with language, not reliable with arithmetic.</p>
+  </section>
+
+  <section>
+    <h2 data-i18n="h.rules">One set of rules for everyone</h2>
+    <p class="muted" data-i18n="p.rules">The status rules are written down once and implemented one-to-one in the engine. Each rule has its own unit test.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th data-i18n="t.st">Status</th><th data-i18n="t.when">When</th></tr>
+      <tr><td data-i18n="t.red">Red</td><td data-i18n="t.redw">A late milestone, two or more late tasks, or SPI / CPI below 0.85</td></tr>
+      <tr><td data-i18n="t.amb">Amber</td><td data-i18n="t.ambw">Any late or at-risk task, SPI / CPI below 0.95, or an open risk with probability × impact ≥ 15</td></tr>
+      <tr><td data-i18n="t.grn">Green</td><td data-i18n="t.grnw">None of the above</td></tr>
+    </table></div>
+    <p class="muted" style="margin-top:14px" data-i18n="p.risk">A task is “at risk” when it is 20 or more points behind the planned progress, or due within 7 days and below 80 %. The project takes the status of its worst workstream.</p>
+  </section>
+
+  <section>
+    <h2 data-i18n="h.result">Result</h2>
+    <div class="stats">
+      <div class="stat"><b>21</b><span data-i18n="r1">unit tests on the status engine</span></div>
+      <div class="stat"><b>6</b><span data-i18n="r2">steps from spreadsheet to approved report</span></div>
+      <div class="stat"><b>1</b><span data-i18n="r3">rule set for every workstream</span></div>
+      <div class="stat"><b>0</b><span data-i18n="r4">messages sent without approval</span></div>
+    </div>
+    <p data-i18n="p.result">A working dashboard with timeline, SPI/CPI trend, risk map and the agent's Friday drafts waiting for approval. The live demo runs on a snapshot of the engine's latest review.</p>
+    <p class="muted" data-i18n="p.limit">Limit: the project, people and numbers are made up for the demo. In real use the agent would refresh the dashboard every morning on the company's own plan.</p>
+  </section>
+
+  <section>
+    <div class="cta">
+      <a class="btn primary" href="../project_status_watch/" target="_blank" rel="noopener" data-i18n="cta">Open the live demo →</a>
+      <a class="btn" href="../#projects" data-i18n="ui.back">← All projects</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Filippo Sacchiero</span><a href="../" data-i18n="ui.home">Back to the website</a></div></footer>
+
+<script>
+window.T = {
+  it:{
+    "tag":"Case study · Agente AI",
+    "lead":"Un agente AI che ogni mattina controlla il piano di progetto, segnala ritardi e rischi e prepara il report di stato settimanale. Il project manager deve solo controllarlo e inviarlo.",
+    "f.ctx":"Contesto","f.ctx.v":"Progetto finale, MMI5194 AI Applications, Hochschule Pforzheim",
+    "f.role":"Il mio ruolo","f.role.v":"Concept, regole, codice e dashboard",
+    "f.data":"Dati","f.data.v":"Progetto demo inventato “ATLAS”",
+    "h.problem":"Il problema",
+    "p.problem":"Nella maggior parte delle aziende il report di stato settimanale si compila ancora a mano, da più fogli di calcolo, ogni venerdì.",
+    "pr1":"<b>Il report si mangia il venerdì.</b> Raccogliere l'avanzamento di ogni workstream, controllare date e budget e scrivere la sintesi richiede ore ogni settimana.",
+    "pr2":"<b>I problemi si vedono troppo tardi.</b> Un task che rallenta piano piano sembra a posto finché non passa la scadenza, e a quel punto la milestone che ne dipende è già a rischio.",
+    "pr3":"<b>Ognuno legge uno stato diverso.</b> Senza regole fisse “verde” significa una cosa diversa per ogni responsabile di workstream.",
+    "h.how":"Come funziona",
+    "s1":"Project tracker","s1d":"Task, responsabili, date, budget, avanzamento settimanale e registro dei rischi in un unico file Excel.",
+    "s2":"Agente programmato","s2d":"Si attiva ogni mattina nei giorni feriali e fa la revisione sugli ultimi dati.",
+    "s3":"Motore di stato","s3d":"Codice Python che applica le regole di stato, l'earned value (SPI, CPI) e i controlli sui dati.",
+    "s4":"Dashboard condivisa","s4d":"Una vista per tutti: semafori, timeline, trend, rischi e cosa è cambiato dalla settimana scorsa.",
+    "s5":"Bozze del venerdì","s5d":"Il report settimanale per lo steering committee e un'email di promemoria per ogni responsabile.",
+    "s6":"Approvazione umana","s6d":"Il project manager controlla le bozze. Niente viene inviato senza una persona.",
+    "key":"<b>Scelta chiave:</b> l'agente coordina il lavoro e scrive i testi, ma ogni numero è calcolato in codice testato. I modelli linguistici sono bravi con le parole, non affidabili con i calcoli.",
+    "h.rules":"Le stesse regole per tutti",
+    "p.rules":"Le regole di stato sono scritte una volta sola e implementate una a una nel motore. Ogni regola ha il suo unit test.",
+    "t.st":"Stato","t.when":"Quando","t.red":"Rosso","t.redw":"Una milestone in ritardo, due o più task in ritardo, oppure SPI / CPI sotto 0,85",
+    "t.amb":"Giallo","t.ambw":"Un task in ritardo o a rischio, SPI / CPI sotto 0,95, oppure un rischio aperto con probabilità × impatto ≥ 15",
+    "t.grn":"Verde","t.grnw":"Nessuno dei casi sopra",
+    "p.risk":"Un task è “a rischio” se è indietro di 20 o più punti rispetto all'avanzamento previsto, oppure scade entro 7 giorni ed è sotto l'80 %. Il progetto prende lo stato del suo workstream peggiore.",
+    "h.result":"Risultato",
+    "r1":"unit test sul motore di stato","r2":"passi dal foglio di calcolo al report approvato","r3":"set di regole per ogni workstream","r4":"messaggi inviati senza approvazione",
+    "p.result":"Una dashboard funzionante con timeline, trend SPI/CPI, mappa dei rischi e le bozze del venerdì dell'agente in attesa di approvazione. La demo gira su uno snapshot dell'ultima revisione del motore.",
+    "p.limit":"Limite: progetto, persone e numeri sono inventati per la demo. Nell'uso reale l'agente aggiornerebbe la dashboard ogni mattina sul piano dell'azienda.",
+    "cta":"Apri la demo →"
+  },
+  de:{
+    "tag":"Case Study · KI-Agent",
+    "lead":"Ein KI-Agent, der jeden Morgen den Projektplan prüft, Verzögerungen und Risiken markiert und den wöchentlichen Statusbericht entwirft. Die Projektleitung prüft ihn nur noch und verschickt ihn.",
+    "f.ctx":"Kontext","f.ctx.v":"Abschlussprojekt, MMI5194 AI Applications, Hochschule Pforzheim",
+    "f.role":"Meine Rolle","f.role.v":"Konzept, Regeln, Code und Dashboard",
+    "f.data":"Daten","f.data.v":"Erfundenes Demo-Projekt „ATLAS“",
+    "h.problem":"Das Problem",
+    "p.problem":"In den meisten Unternehmen wird der wöchentliche Statusbericht noch jeden Freitag von Hand aus mehreren Tabellen zusammengestellt.",
+    "pr1":"<b>Der Bericht frisst den Freitag.</b> Den Fortschritt aller Workstreams sammeln, Termine und Budgets prüfen und die Zusammenfassung schreiben kostet jede Woche Stunden.",
+    "pr2":"<b>Probleme werden zu spät gesehen.</b> Eine Aufgabe, die langsam zurückfällt, sieht bis zum Fälligkeitstermin gut aus, und dann ist der abhängige Meilenstein schon in Gefahr.",
+    "pr3":"<b>Jeder liest einen anderen Status.</b> Ohne feste Regeln bedeutet „Grün“ für jede Workstream-Leitung etwas anderes.",
+    "h.how":"So funktioniert es",
+    "s1":"Projekt-Tracker","s1d":"Aufgaben, Verantwortliche, Termine, Budget, wöchentlicher Fortschritt und Risikoregister in einer Excel-Datei.",
+    "s2":"Geplanter Agent","s2d":"Startet jeden Werktagmorgen und führt die Prüfung auf den neuesten Daten aus.",
+    "s3":"Status-Engine","s3d":"Python-Code wendet die Statusregeln, Earned Value (SPI, CPI) und Datenprüfungen an.",
+    "s4":"Gemeinsames Dashboard","s4d":"Eine Ansicht für alle: Ampeln, Zeitplan, Trend, Risiken und Änderungen seit letzter Woche.",
+    "s5":"Freitagsentwürfe","s5d":"Der Wochenbericht für den Lenkungsausschuss und eine Erinnerungsmail pro Verantwortlichem.",
+    "s6":"Menschliche Freigabe","s6d":"Die Projektleitung prüft die Entwürfe. Nichts wird ohne einen Menschen verschickt.",
+    "key":"<b>Wichtigste Entscheidung:</b> Der Agent steuert die Arbeit und schreibt die Texte, aber jede Zahl wird in getestetem Code berechnet. Sprachmodelle sind gut mit Sprache, aber nicht zuverlässig beim Rechnen.",
+    "h.rules":"Dieselben Regeln für alle",
+    "p.rules":"Die Statusregeln sind einmal festgelegt und eins zu eins in der Engine umgesetzt. Jede Regel hat ihren eigenen Unit-Test.",
+    "t.st":"Status","t.when":"Wann","t.red":"Rot","t.redw":"Ein verspäteter Meilenstein, zwei oder mehr verspätete Aufgaben oder SPI / CPI unter 0,85",
+    "t.amb":"Gelb","t.ambw":"Eine verspätete oder gefährdete Aufgabe, SPI / CPI unter 0,95 oder ein offenes Risiko mit Wahrscheinlichkeit × Auswirkung ≥ 15",
+    "t.grn":"Grün","t.grnw":"Nichts davon",
+    "p.risk":"Eine Aufgabe ist „gefährdet“, wenn sie 20 oder mehr Punkte hinter dem geplanten Fortschritt liegt oder in 7 Tagen fällig und unter 80 % ist. Das Projekt übernimmt den Status seines schlechtesten Workstreams.",
+    "h.result":"Ergebnis",
+    "r1":"Unit-Tests für die Status-Engine","r2":"Schritte von der Tabelle zum freigegebenen Bericht","r3":"Regelwerk für alle Workstreams","r4":"Nachrichten ohne Freigabe verschickt",
+    "p.result":"Ein funktionierendes Dashboard mit Zeitplan, SPI/CPI-Trend, Risikokarte und den Freitagsentwürfen des Agenten, die auf Freigabe warten. Die Live-Demo läuft auf einem Snapshot der letzten Prüfung.",
+    "p.limit":"Grenze: Projekt, Personen und Zahlen sind für die Demo erfunden. Im echten Einsatz würde der Agent das Dashboard jeden Morgen auf dem Plan des Unternehmens aktualisieren.",
+    "cta":"Live-Demo öffnen →"
+  }
+};
+</script>
+<script src="case.js"></script>
+</body>
+</html>
