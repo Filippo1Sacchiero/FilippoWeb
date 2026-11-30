@@ -107,6 +107,8 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
   .wrap{padding:0 16px}
   .grid{grid-template-columns:1fr}
   .card.feature{grid-column:auto}
+  .sk-grid,.langs{grid-template-columns:1fr}
+  .sk.wide{grid-column:auto}
   .item{grid-template-columns:1fr;gap:6px}
   section{padding:56px 0}
 }
@@ -119,6 +121,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
     <div class="links">
       <a href="#projects" data-i18n="nav.projects">Projects</a>
       <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
@@ -216,7 +219,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
         <div>
           <h3 data-i18n="exp.mb.role">Business Intelligence &amp; Project Management</h3>
           <div class="org">Mercedes-Benz AG</div>
-          <p data-i18n="exp.mb.desc">Turning data into decisions and keeping projects on track.</p>
+          <p data-i18n="exp.mb.desc">Turning data into decisions and keeping projects on track. I work with the PLUS.NG software and I am migrating it from PLUS.Classic.</p>
         </div>
       </div>
       <div class="item">
@@ -235,9 +238,36 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
         </div>
       </div>
     </div>
-    <div class="skills">
-      <span>Agentic AI</span><span>Business Intelligence</span><span>Project Management</span>
-      <span>Digital Transformation</span><span>Computer Vision</span><span>Python</span><span>JavaScript</span>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2 data-i18n="sk.title">Skills &amp; tools</h2><p data-i18n="sk.sub">What I use at work, in my studies and in the projects above.</p></div>
+    <div class="sk-grid">
+      <div class="sk">
+        <h3 data-i18n="sk.data">Data &amp; reporting</h3>
+        <ul><li data-i18n="sk.analysis">Data analysis</li><li data-i18n="sk.kpi">KPI &amp; performance reporting</li><li data-i18n="sk.dash">Dashboard development</li><li data-i18n="sk.valid">Data validation</li><li>Excel</li><li>Power BI</li><li>SAS Viya</li></ul>
+      </div>
+      <div class="sk">
+        <h3 data-i18n="sk.ai">AI &amp; programming</h3>
+        <ul><li>Python</li><li>R</li><li>Google Colab</li><li data-i18n="sk.agentic">Agentic AI</li><li>Computer Vision</li><li>Claude</li><li>ChatGPT</li><li>Microsoft Copilot</li><li>Gemini</li></ul>
+      </div>
+      <div class="sk">
+        <h3 data-i18n="sk.pm">Projects &amp; processes</h3>
+        <ul><li data-i18n="sk.pmgmt">Project management</li><li>Agile</li><li>Jira</li><li>Confluence</li><li>SharePoint</li><li data-i18n="sk.doc">Process documentation &amp; wikis</li><li data-i18n="sk.bpo">Process optimization</li><li>IT Governance</li></ul>
+      </div>
+      <div class="sk">
+        <h3 data-i18n="sk.people">People &amp; business</h3>
+        <ul><li data-i18n="sk.lead">Team leadership</li><li data-i18n="sk.stake">Stakeholder communication</li><li data-i18n="sk.vendor">Vendor management</li><li data-i18n="sk.cust">Customer management</li><li data-i18n="sk.ops">Operations management</li></ul>
+      </div>
+      <div class="sk wide">
+        <h3 data-i18n="sk.lang">Languages</h3>
+        <div class="langs">
+          <div><div class="lg"><span data-i18n="sk.it">Italian</span><small data-i18n="sk.native">Native</small></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div><div class="lg"><span data-i18n="sk.en">English</span><small>C1</small></div><div class="bar"><i style="width:85%"></i></div></div>
+          <div><div class="lg"><span data-i18n="sk.de">German</span><small>B2</small></div><div class="bar"><i style="width:68%"></i></div></div>
+          <div><div class="lg"><span data-i18n="sk.es">Spanish</span><small>A2</small></div><div class="bar"><i style="width:34%"></i></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -294,9 +324,15 @@ const T = {
     "p.wave":"Un gioco nel browser disegnato come una stampa giapponese su legno. Cavalca l'onda con tastiera o touch.",
     "p.islands":"Una mappa interattiva di un intero corso di AI: ogni isola è un argomento da esplorare.",
     "exp.title":"Esperienza e formazione","exp.work":"Lavoro","exp.edu":"Formazione",
-    "exp.mb.role":"Business Intelligence e Project Management","exp.mb.desc":"Trasformo i dati in decisioni e tengo i progetti in carreggiata.",
+    "exp.mb.role":"Business Intelligence e Project Management","exp.mb.desc":"Trasformo i dati in decisioni e tengo i progetti in carreggiata. Lavoro con il software PLUS.NG e ne sto curando la migrazione da PLUS.Classic.",
     "exp.ms.role":"Laurea magistrale, Digital Business Management","exp.ms.desc":"Focus su AI agentica, digital business e digital transformation.",
     "exp.bs.role":"Laurea triennale, Economia aziendale",
+    "sk.title":"Competenze e strumenti","sk.sub":"Quello che uso al lavoro, nello studio e nei progetti qui sopra.",
+    "sk.data":"Dati e reporting","sk.analysis":"Analisi dei dati","sk.kpi":"Reporting KPI e performance","sk.dash":"Sviluppo di dashboard","sk.valid":"Validazione dei dati",
+    "sk.ai":"AI e programmazione","sk.agentic":"AI agentica",
+    "sk.pm":"Progetti e processi","sk.pmgmt":"Project management","sk.doc":"Documentazione di processi e wiki","sk.bpo":"Ottimizzazione dei processi",
+    "sk.people":"Persone e business","sk.lead":"Guida del team","sk.stake":"Comunicazione con gli stakeholder","sk.vendor":"Gestione fornitori","sk.cust":"Gestione clienti","sk.ops":"Gestione operativa",
+    "sk.lang":"Lingue","sk.it":"Italiano","sk.native":"Madrelingua","sk.en":"Inglese","sk.de":"Tedesco","sk.es":"Spagnolo","nav.skills":"Competenze",
     "about.title":"Chi sono",
     "about.p1":"Italiano, vivo in Germania. Ho studiato economia a Ferrara e a Pforzheim e mi piace il punto in cui il business incontra la tecnologia: trovare la parte noiosa e ripetitiva di un lavoro e lasciarla fare all'AI.",
     "about.p2":"Fuori dal lavoro sono un grande tifoso della Juventus e fan della Marvel.",
@@ -323,9 +359,15 @@ const T = {
     "p.wave":"Ein Browserspiel im Stil eines japanischen Holzschnitts. Reite die Welle per Tastatur oder Touch.",
     "p.islands":"Eine interaktive Karte eines ganzen KI-Kurses: Jede Insel ist ein Thema zum Entdecken.",
     "exp.title":"Erfahrung &amp; Ausbildung","exp.work":"Beruf","exp.edu":"Ausbildung",
-    "exp.mb.role":"Business Intelligence &amp; Projektmanagement","exp.mb.desc":"Aus Daten Entscheidungen machen und Projekte auf Kurs halten.",
+    "exp.mb.role":"Business Intelligence &amp; Projektmanagement","exp.mb.desc":"Aus Daten Entscheidungen machen und Projekte auf Kurs halten. Ich arbeite mit der Software PLUS.NG und betreue die Migration von PLUS.Classic.",
     "exp.ms.role":"Master, Digital Business Management","exp.ms.desc":"Schwerpunkt auf agentischer KI, Digital Business und digitaler Transformation.",
     "exp.bs.role":"Bachelor, Betriebswirtschaftslehre",
+    "sk.title":"Kompetenzen &amp; Tools","sk.sub":"Was ich im Beruf, im Studium und in den Projekten oben einsetze.",
+    "sk.data":"Daten &amp; Reporting","sk.analysis":"Datenanalyse","sk.kpi":"KPI- &amp; Performance-Reporting","sk.dash":"Dashboard-Entwicklung","sk.valid":"Datenvalidierung",
+    "sk.ai":"KI &amp; Programmierung","sk.agentic":"Agentische KI",
+    "sk.pm":"Projekte &amp; Prozesse","sk.pmgmt":"Projektmanagement","sk.doc":"Prozessdokumentation &amp; Wikis","sk.bpo":"Prozessoptimierung",
+    "sk.people":"Menschen &amp; Business","sk.lead":"Teamführung","sk.stake":"Stakeholder-Kommunikation","sk.vendor":"Lieferantenmanagement","sk.cust":"Kundenmanagement","sk.ops":"Betriebsmanagement",
+    "sk.lang":"Sprachen","sk.it":"Italienisch","sk.native":"Muttersprache","sk.en":"Englisch","sk.de":"Deutsch","sk.es":"Spanisch","nav.skills":"Kompetenzen",
     "about.title":"Über mich",
     "about.p1":"Italiener, lebe in Deutschland. Ich habe Wirtschaft in Ferrara und Pforzheim studiert und mag den Punkt, an dem Business auf Technologie trifft: den langweiligen, repetitiven Teil einer Arbeit finden und ihn der KI überlassen.",
     "about.p2":"Privat bin ich großer Juventus- und Marvel-Fan.",
